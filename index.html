@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Photu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Raleway:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" href="./assets/photu-logo.svg?v=placeholder" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar" aria-label="Library summary">
+        <div class="brand-block">
+          <div class="brand-mark" aria-hidden="true">
+            <img class="brand-logo" src="./assets/photu-logo.svg?v=placeholder" alt="">
+          </div>
+          <div>
+            <h1>Photu</h1>
+            <p id="libraryName">No library selected</p>
+          </div>
+        </div>
+
+        <div class="summary-grid">
+          <div>
+            <span id="totalCount">0</span>
+            <small>Items</small>
+          </div>
+          <div>
+            <span id="photoCount">0</span>
+            <small>Photos</small>
+          </div>
+          <div>
+            <span id="videoCount">0</span>
+            <small>Videos</small>
+          </div>
+          <div>
+            <span id="dateRange">-</span>
+            <small>Range</small>
+          </div>
+        </div>
+
+        <div class="scan-panel">
+          <div class="scan-row">
+            <span>Status</span>
+          </div>
+          <div class="scan-row">
+            <span>Folders</span>
+            <strong id="folderCount">0</strong>
+          </div>
+          <div class="scan-row">
+            <span>Skipped</span>
+            <strong id="skippedCount">0</strong>
+          </div>
+          <div class="scan-row">
+            <span>Thumbs</span>
+            <strong id="thumbStatus">Ready</strong>
+          </div>
+          <div class="scan-row">
+            <span>Mode</span>
+            <strong id="performanceMode">Lean</strong>
+          </div>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <div id="scanStatus" role="status" hidden></div>
+        <header class="topbar">
+          <div class="topbar-title">
+            <div class="topbar-brandline">
+              <div class="brand-mark brand-mark-small" aria-hidden="true">
+                <img class="brand-logo" src="./assets/photu-logo.svg?v=placeholder" alt="">
+              </div>
+              <strong>#Photu</strong>
+            </div>
+            <span id="topbarSubtitle">No library selected</span>
+          </div>
+
+          <div class="mobile-brand">
+            <div class="brand-mark" aria-hidden="true">
+              <img class="brand-logo" src="./assets/photu-logo.svg?v=placeholder" alt="">
+            </div>
+            <div>
+              <strong>Photu</strong>
+              <span id="mobileLibraryName">No library selected</span>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button id="selectButton" class="button primary" type="button">New Library</button>
+            <button id="addSourceButton" class="button ghost" type="button">Add Source</button>
+            <button id="rescanButton" class="button ghost" type="button">Rescan</button>
+            <button id="shareButton" class="button ghost" type="button" hidden>Phone Share</button>
+            <button id="fallbackButton" class="button ghost" type="button">Browse Folder</button>
+            <button id="stopButton" class="button danger" type="button" hidden>Stop Scan</button>
+          </div>
+        </header>
+
+        <nav class="mode-tabs" aria-label="Gallery views">
+          <button class="tab active" type="button" data-mode="showcase">Showcase</button>
+          <button class="tab" type="button" data-mode="years">Years</button>
+          <button class="tab" type="button" data-mode="months">Months</button>
+          <button class="tab" type="button" data-mode="days">Days</button>
+          <button class="tab" type="button" data-mode="all">All</button>
+          <button class="tab" type="button" data-mode="albums">Albums</button>
+          <button class="tab" type="button" data-mode="map">Map</button>
+        </nav>
+
+        <section class="library-tools" aria-label="Library tools">
+          <input id="searchInput" class="search-input" type="search" placeholder="Search filename, camera, date">
+          <select id="typeFilter" class="filter-select" aria-label="Filter media">
+            <option value="all">All media</option>
+            <option value="photos">Photos</option>
+            <option value="videos">Videos</option>
+            <option value="screenshots">Screenshots</option>
+            <option value="raw">RAW</option>
+            <option value="favorites">Favorites</option>
+            <option value="gps">With GPS</option>
+            <option value="duplicates">Duplicates</option>
+            <option value="similar">Similar</option>
+          </select>
+          <input id="dateFrom" class="date-input" type="date" aria-label="From date">
+          <input id="dateTo" class="date-input" type="date" aria-label="To date">
+          <select id="jumpSelect" class="filter-select jump-select" aria-label="Jump to date">
+            <option value="">Jump to date</option>
+          </select>
+          <button id="selectModeButton" class="button ghost" type="button">Select</button>
+        </section>
+
+        <section id="selectionBar" class="selection-bar" hidden>
+          <strong id="selectionCount">0 selected</strong>
+          <button id="favoriteSelectedButton" class="button ghost" type="button">Favorite</button>
+          <button id="albumSelectedButton" class="button ghost" type="button">Save Album</button>
+          <button id="shareSelectedButton" class="button ghost" type="button">Share Selected</button>
+          <button id="clearSelectionButton" class="button ghost" type="button">Clear</button>
+        </section>
+
+        <section id="sourcePanel" class="source-panel" aria-label="Remembered sources"></section>
+
+        <div class="progress-wrap" aria-hidden="true">
+          <div id="progressBar" class="progress-bar"></div>
+        </div>
+
+        <section id="emptyState" class="empty-state">
+          <div class="empty-stack" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <h2 id="emptyTitle">Open a library</h2>
+          <p id="emptyCopy">Choose a drive or folder. Your original files stay untouched.</p>
+          <button id="emptySelectButton" class="button primary" type="button">Choose Drive</button>
+        </section>
+
+        <section id="galleryStage" class="gallery-stage" hidden>
+          <section id="showcaseStage" class="showcase-stage" hidden>
+            <div class="showcase-window">
+              <button id="showcasePrev" class="showcase-step prev" type="button" aria-label="Previous showcase item">&lt;</button>
+              <div id="showcaseRail" class="showcase-rail" aria-label="Showcase gallery"></div>
+              <button id="showcaseNext" class="showcase-step next" type="button" aria-label="Next showcase item">&gt;</button>
+            </div>
+            <div class="showcase-caption">
+              <h2 id="showcaseTitle">Select a library</h2>
+              <p id="showcaseMeta">Photography</p>
+            </div>
+          </section>
+
+          <section id="mapStage" class="map-stage" hidden>
+            <div id="mapCanvas" class="map-canvas" aria-label="GPS map"></div>
+            <div id="mapList" class="map-list" aria-label="GPS timeline"></div>
+          </section>
+
+          <div id="galleryScroll" class="gallery-scroll" tabindex="0" aria-label="Photu gallery">
+            <div id="timeline" class="timeline"></div>
+          </div>
+          <aside id="timelineRail" class="timeline-rail" aria-label="Date scrubber" hidden></aside>
+        </section>
+      </main>
+    </div>
+
+    <div id="lightbox" class="lightbox" hidden>
+      <button id="closeLightbox" class="lightbox-close" type="button" aria-label="Close preview">X</button>
+      <button id="prevItem" class="lightbox-nav prev" type="button" aria-label="Previous item">&lt;</button>
+      <div class="lightbox-media" id="lightboxMedia"></div>
+      <aside class="lightbox-meta">
+        <strong id="previewName"></strong>
+        <span id="previewDate"></span>
+        <span id="previewSource"></span>
+        <span id="previewPath"></span>
+        <button id="favoriteButton" class="favorite-button" type="button">Favorite</button>
+        <button id="openOriginalButton" class="favorite-button" type="button" hidden>Open Original</button>
+        <button id="revealButton" class="favorite-button" type="button" hidden>Show in Explorer</button>
+      </aside>
+      <button id="nextItem" class="lightbox-nav next" type="button" aria-label="Next item">&gt;</button>
+    </div>
+
+    <div id="desktopPicker" class="desktop-picker" hidden>
+      <div class="desktop-picker-panel">
+        <header>
+          <div>
+            <strong id="desktopPickerTitle">Choose sources</strong>
+            <span id="desktopPickerSubtitle">Select multiple drives or folders.</span>
+          </div>
+          <button id="closeDesktopPicker" class="picker-icon-button" type="button" aria-label="Close picker">X</button>
+        </header>
+        <div class="picker-path-row">
+          <button id="pickerUpButton" class="button ghost" type="button">Up</button>
+          <input id="pickerPathInput" class="search-input" type="text" placeholder="Drive or folder path">
+          <button id="pickerGoButton" class="button ghost" type="button">Go</button>
+          <button id="pickerSelectCurrentButton" class="button ghost" type="button">Select Current</button>
+        </div>
+        <div id="pickerList" class="picker-list" aria-label="Drive and folder list"></div>
+        <div id="pickerSelection" class="picker-selection" aria-label="Selected sources"></div>
+        <footer>
+          <button id="pickerCancelButton" class="button ghost" type="button">Cancel</button>
+          <button id="pickerUseButton" class="button primary" type="button">Use Selected</button>
+        </footer>
+      </div>
+    </div>
+
+    <div id="shareDialog" class="desktop-picker share-dialog" hidden>
+      <div class="desktop-picker-panel share-panel">
+        <header>
+          <div>
+            <strong>Phone Share</strong>
+            <span>Share this library with a temporary locked link.</span>
+          </div>
+          <button id="closeShareDialog" class="picker-icon-button" type="button" aria-label="Close phone share">X</button>
+        </header>
+
+        <section class="share-settings">
+          <label>
+            <span>Share</span>
+            <select id="shareScopeSelect" class="filter-select">
+              <option value="all">Entire library</option>
+              <option value="current">Current filters</option>
+              <option value="selected">Selected items</option>
+              <option value="favorites">Favorites</option>
+            </select>
+          </label>
+          <label>
+            <span>Media</span>
+            <select id="shareMediaSelect" class="filter-select">
+              <option value="all">Photos + videos</option>
+              <option value="photos">Photos only</option>
+              <option value="videos">Videos only</option>
+            </select>
+          </label>
+          <label>
+            <span>Expires after</span>
+            <select id="shareExpirySelect" class="filter-select">
+              <option value="30">30 minutes</option>
+              <option value="60" selected>1 hour</option>
+              <option value="480">8 hours</option>
+              <option value="1440">24 hours</option>
+            </select>
+          </label>
+          <label>
+            <span>PIN</span>
+            <input id="sharePinInput" class="search-input" type="password" inputmode="numeric" placeholder="Optional">
+          </label>
+          <label>
+            <span>From</span>
+            <input id="shareDateFrom" class="date-input" type="date">
+          </label>
+          <label>
+            <span>To</span>
+            <input id="shareDateTo" class="date-input" type="date">
+          </label>
+          <label class="share-checkbox">
+            <input id="shareDownloadToggle" type="checkbox">
+            <span>Show download button</span>
+          </label>
+          <label class="share-checkbox">
+            <input id="shareHideFileNamesToggle" type="checkbox">
+            <span>Hide filenames</span>
+          </label>
+          <label class="share-checkbox">
+            <input id="shareHideSourceToggle" type="checkbox" checked>
+            <span>Hide source/folder names</span>
+          </label>
+          <label class="share-checkbox">
+            <input id="shareHideMetadataToggle" type="checkbox" checked>
+            <span>Hide camera + GPS in gallery</span>
+          </label>
+          <button id="startShareButton" class="button primary" type="button">Start Share</button>
+          <small class="share-notice">Viewers can save originals from previews. Original files may contain camera and GPS data.</small>
+        </section>
+
+        <section id="activeSharePanel" class="active-share-panel" hidden>
+          <div id="internetSharePanel" class="internet-share-panel">
+            <div>
+              <strong>Internet Link</strong>
+              <p id="internetShareDetail">Start a PIN-protected share first, then publish it outside your Wi-Fi.</p>
+            </div>
+            <div class="internet-share-actions">
+              <button id="startInternetShareButton" class="button ghost" type="button">Start Internet Link</button>
+              <button id="stopInternetShareButton" class="button danger" type="button" hidden>Stop Internet Link</button>
+            </div>
+          </div>
+          <div class="share-link-row">
+            <input id="shareLinkInput" class="search-input" type="text" readonly>
+            <button id="copyShareLinkButton" class="button ghost" type="button">Copy</button>
+          </div>
+          <div class="share-output-grid">
+            <div class="share-qr-wrap">
+              <img id="shareQrImage" alt="Phone share QR code">
+            </div>
+            <div>
+              <strong id="shareSummary">No active share</strong>
+              <p id="shareDetail">Start a share to create a phone link.</p>
+              <div id="shareUrlList" class="share-url-list"></div>
+              <button id="stopShareButton" class="button danger" type="button">Stop Share</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <input id="fileInput" type="file" accept="image/*,video/*,.dng,.cr2,.cr3,.nef,.arw,.raf,.orf,.rw2,.raw" webkitdirectory multiple hidden>
+    <dialog id="albumDialog" aria-labelledby="albumLabel">
+      <form method="dialog">
+        <label id="albumLabel" for="albumName">Album name</label>
+        <input id="albumName" class="search-input" maxlength="80" required autofocus>
+        <div>
+          <button id="cancelAlbum" class="button ghost" type="button">Cancel</button>
+          <button class="button primary" value="save" type="submit">Save</button>
+        </div>
+      </form>
+    </dialog>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

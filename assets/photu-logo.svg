@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Photu placeholder mark</title>
+  <desc id="desc">A temporary Photu lettermark placeholder.</desc>
+  <rect width="512" height="512" rx="112" fill="#202124"/>
+  <path d="M150 376V136h113c29 0 53 8 71 24s27 38 27 66c0 27-9 49-27 65s-42 24-71 24h-62v61h-51Zm51-105h58c16 0 28-4 37-12 9-7 13-18 13-32s-4-25-13-33c-9-7-21-11-37-11h-58v88Z" fill="#ffffff"/>
+  <rect x="337" y="329" width="38" height="38" rx="9" fill="#78a9ff"/>
+  <rect x="386" y="280" width="38" height="38" rx="9" fill="#4f7ff2"/>
+  <rect x="386" y="329" width="38" height="38" rx="9" fill="#2f58d8"/>
+</svg>

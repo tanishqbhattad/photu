@@ -1,0 +1,47 @@
+{
+  "name": "photu",
+  "version": "0.2.0",
+  "description": "A fast local drive photo and video gallery.",
+  "author": "Photu",
+  "private": true,
+  "type": "module",
+  "main": "electron-main.cjs",
+  "scripts": {
+    "test": "node --test",
+    "test:ui": "node scripts/smoke.cjs",
+    "desktop": "node desktop-server.mjs",
+    "electron": "electron electron-main.cjs",
+    "package:electron": "electron-builder --win portable",
+    "package:portable": "powershell -ExecutionPolicy Bypass -File scripts/package-portable.ps1"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "app.photu.desktop",
+    "productName": "Photu",
+    "compression": "maximum",
+    "asar": false,
+    "directories": {
+      "output": "dist/electron"
+    },
+    "files": [
+      "assets/**/*",
+      "lib/**/*",
+      "app.js",
+      "desktop-server.mjs",
+      "electron-main.cjs",
+      "index.html",
+      "share.css",
+      "share.html",
+      "share.js",
+      "styles.css",
+      "README-DESKTOP.md"
+    ],
+    "win": {
+      "signAndEditExecutable": false,
+      "target": "portable"
+    }
+  }
+}
